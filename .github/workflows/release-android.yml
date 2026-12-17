@@ -1,0 +1,50 @@
+
+name: Build and Release FreshTrack APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - V1.1
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/release-android.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.5'
+          channel: stable
+
+      - name: Install dependencies
+        working-directory: frontend
+        run: flutter pub get
+
+      - name: Build APK
+        working-directory: frontend
+        run: flutter build apk --release
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-v1.1-${{ github.run_number }}
+          name: FreshTrack Android v1.1 Build ${{ github.run_number }}
+          files: frontend/build/app/outputs/flutter-apk/app-release.apk
+          generate_release_notes: true
