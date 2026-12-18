@@ -7,7 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class AuthService {
   static String get baseUrl {
     if (defaultTargetPlatform == TargetPlatform.android) {
-     return 'http://192.168.0.108:8000/api';
+     return 'http://172.20.10.2:8000/api';
     }
     return 'http://127.0.0.1:8000/api';
   }

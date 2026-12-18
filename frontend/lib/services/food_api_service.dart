@@ -7,7 +7,7 @@ import 'auth_service.dart';
 class FoodApiService {
   static String get baseUrl {
     if (defaultTargetPlatform == TargetPlatform.android) {
-      return 'http://192.168.0.108:8000/api/foods';
+      return 'http://172.20.10.2:8000/api/foods';
     }
     return 'http://127.0.0.1:8000/api/foods';
   }
